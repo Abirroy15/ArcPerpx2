@@ -1,0 +1,553 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CSS CUSTOM PROPERTIES
+   ============================================================ */
+:root {
+  --navy: #0A0E1A;
+  --navy-light: #111827;
+  --navy-border: #1E2535;
+  --electric: #2D7EFF;
+  --electric-dim: rgba(45, 126, 255, 0.2);
+  --electric-glow: rgba(45, 126, 255, 0.5);
+  --profit: #00FF87;
+  --profit-dim: rgba(0, 255, 135, 0.2);
+  --profit-glow: rgba(0, 255, 135, 0.5);
+  --loss: #FF3D57;
+  --loss-dim: rgba(255, 61, 87, 0.2);
+  --loss-glow: rgba(255, 61, 87, 0.5);
+  --gold: #FFD700;
+  --gold-dim: rgba(255, 215, 0, 0.2);
+  --gold-glow: rgba(255, 215, 0, 0.5);
+  --text-primary: #FFFFFF;
+  --text-secondary: #AABBCC;
+  --text-muted: #888888;
+  --text-dim: #555566;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-hover: rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-base: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--navy);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.mono {
+  font-family: 'JetBrains Mono', 'Menlo', 'Courier New', monospace;
+}
+
+.display-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--electric) 50%, var(--profit) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-blue {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--electric) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   GLASS MORPHISM
+   ============================================================ */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-electric {
+  background: rgba(45, 126, 255, 0.05);
+  border: 1px solid rgba(45, 126, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(45, 126, 255, 0.1) inset;
+}
+
+.glass-panel {
+  background: rgba(10, 14, 26, 0.8);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-md);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--navy);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--navy-border);
+  border-radius: 3px;
+  transition: background var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 126, 255, 0.4);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--navy);
+}
+
+/* ============================================================
+   PRICE FLASH ANIMATIONS
+   ============================================================ */
+.flash-green {
+  animation: price-flash-green 0.4s ease-out;
+}
+
+.flash-red {
+  animation: price-flash-red 0.4s ease-out;
+}
+
+@keyframes price-flash-green {
+  0% { background-color: rgba(0, 255, 135, 0.3); color: var(--profit); }
+  100% { background-color: transparent; }
+}
+
+@keyframes price-flash-red {
+  0% { background-color: rgba(255, 61, 87, 0.3); color: var(--loss); }
+  100% { background-color: transparent; }
+}
+
+/* ============================================================
+   GLOW EFFECTS
+   ============================================================ */
+.glow-blue {
+  box-shadow: 0 0 20px var(--electric-glow), 0 0 60px rgba(45, 126, 255, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px var(--profit-glow), 0 0 60px rgba(0, 255, 135, 0.1);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px var(--loss-glow), 0 0 60px rgba(255, 61, 87, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px var(--gold-glow), 0 0 60px rgba(255, 215, 0, 0.1);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 10px var(--electric-glow), 0 0 30px rgba(45, 126, 255, 0.3);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px var(--profit-glow), 0 0 30px rgba(0, 255, 135, 0.3);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px var(--loss-glow), 0 0 30px rgba(255, 61, 87, 0.3);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px var(--gold-glow), 0 0 30px rgba(255, 215, 0, 0.3);
+}
+
+/* Pulsing glow border */
+.border-glow-blue {
+  box-shadow: 0 0 0 1px rgba(45, 126, 255, 0.4), 0 0 20px rgba(45, 126, 255, 0.2);
+  animation: pulse-glow-blue 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow-blue {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(45,126,255,0.4), 0 0 20px rgba(45,126,255,0.2); }
+  50% { box-shadow: 0 0 0 1px rgba(45,126,255,0.7), 0 0 40px rgba(45,126,255,0.4); }
+}
+
+/* ============================================================
+   TERMINAL CURSOR
+   ============================================================ */
+.terminal-cursor::after {
+  content: '█';
+  color: var(--profit);
+  animation: terminal-cursor 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes terminal-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor-inline {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--profit);
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: terminal-cursor 1s step-end infinite;
+}
+
+/* ============================================================
+   GRID BACKGROUND PATTERN
+   ============================================================ */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-grid-fine {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-grid-overlay {
+  position: relative;
+}
+
+.bg-grid-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(45, 126, 255, 0.5), 0 0 20px rgba(45, 126, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(45, 126, 255, 0.8), 0 0 40px rgba(45, 126, 255, 0.4);
+  }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes count-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-right {
+  0% { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-up {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes white-flash {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes progress-fill {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   ANIMATION UTILITIES
+   ============================================================ */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-delay-1 {
+  animation: float 6s ease-in-out infinite 1s;
+  will-change: transform;
+}
+
+.animate-float-delay-2 {
+  animation: float 6s ease-in-out infinite 2s;
+  will-change: transform;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+  will-change: opacity;
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ============================================================
+   BUTTON STYLES
+   ============================================================ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--electric);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 0 20px rgba(45, 126, 255, 0.3);
+  will-change: transform;
+}
+
+.btn-primary:hover {
+  background: #3d8eff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 30px rgba(45, 126, 255, 0.5), 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  will-change: transform;
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.04);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   MARKET CARD SPECIFIC
+   ============================================================ */
+.price-positive {
+  color: var(--profit);
+}
+
+.price-negative {
+  color: var(--loss);
+}
+
+.badge-profit {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: var(--profit-dim);
+  color: var(--profit);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.badge-loss {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  background: var(--loss-dim);
+  color: var(--loss);
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+/* ============================================================
+   STATUS INDICATORS
+   ============================================================ */
+.status-dot-green {
+  width: 8px;
+  height: 8px;
+  background: var(--profit);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--profit-glow);
+  animation: pulse-dot-green 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot-green {
+  0%, 100% { box-shadow: 0 0 4px var(--profit-glow); }
+  50% { box-shadow: 0 0 12px var(--profit-glow), 0 0 20px rgba(0,255,135,0.2); }
+}
+
+.status-dot-blue {
+  width: 8px;
+  height: 8px;
+  background: var(--electric);
+  border-radius: 50%;
+  animation: pulse-dot-blue 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot-blue {
+  0%, 100% { box-shadow: 0 0 4px var(--electric-glow); }
+  50% { box-shadow: 0 0 12px var(--electric-glow), 0 0 20px rgba(45,126,255,0.2); }
+}
+
+/* ============================================================
+   SELECTION
+   ============================================================ */
+::selection {
+  background: rgba(45, 126, 255, 0.3);
+  color: white;
+}
+
+/* ============================================================
+   FOCUS STYLES
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--electric);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================ */
+@media (max-width: 768px) {
+  .display-text {
+    font-size: 40px;
+    letter-spacing: 0.06em;
+  }
+
+  .glass-card {
+    border-radius: var(--radius-md);
+  }
+}
